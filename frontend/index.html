@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthos Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="50" y1="0" x2="50" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5BB8F5"/>
+            <stop offset="100%" stop-color="#1A4F8A"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 5 C50 5 20 30 20 55 C20 72 34 85 50 85 C66 85 80 72 80 55 C80 30 50 5 50 5Z" stroke="url(#lg)" stroke-width="5" fill="none"/>
+        <path d="M50 85 L50 115" stroke="url(#lg)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 40 L50 75" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M35 52 C35 52 42 48 50 52 C58 56 65 52 65 52" stroke="url(#lg)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">ANTHOS</span>
+        <span class="logo-tagline">Think in Streams</span>
+      </div>
+    </div>
+
+    <button id="new-chat">+ New Chat</button>
+
+    <div class="section-label">Models</div>
+    <div class="model-list" id="model-list">
+      <!-- populated by JS -->
+    </div>
+
+    <div class="section-label">History</div>
+    <div id="conv-list">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div id="main">
+    <div id="chat-header">
+      <span id="model-name">Select a model</span>
+      <div class="header-controls">
+        <button class="icon-btn" id="search-toggle" title="Web search">🔍</button>
+        <button class="icon-btn" id="upload-toggle" title="Upload file">📎</button>
+      </div>
+    </div>
+
+    <div id="messages">
+      <div id="welcome">
+        <div class="wl-logo">
+          <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+            <defs>
+              <linearGradient id="lg2" x1="50" y1="0" x2="50" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5BB8F5"/>
+                <stop offset="100%" stop-color="#1A4F8A"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 5 C50 5 20 30 20 55 C20 72 34 85 50 85 C66 85 80 72 80 55 C80 30 50 5 50 5Z" stroke="url(#lg2)" stroke-width="5" fill="none"/>
+            <path d="M50 85 L50 115" stroke="url(#lg2)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50 40 L50 75" stroke="url(#lg2)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M35 52 C35 52 42 48 50 52 C58 56 65 52 65 52" stroke="url(#lg2)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <h1>Anthos Intelligence</h1>
+        <p>Your private AI platform. All models run locally — nothing leaves your machine.</p>
+      </div>
+    </div>
+
+    <div id="input-area">
+      <div class="tools-bar" id="tools-bar">
+        <button class="tool-btn" data-tool="web_search">🔍 Web Search</button>
+        <button class="tool-btn" data-tool="vision">👁 Vision</button>
+      </div>
+      <div class="input-row">
+        <textarea id="msg-input" placeholder="Message Anthos…" rows="1"></textarea>
+        <div class="input-actions">
+          <button class="attach-btn" id="attach-btn" title="Upload file">📎</button>
+          <button id="send-btn" title="Send (Enter)">↑</button>
+        </div>
+      </div>
+      <div class="input-hint">Enter to send · Shift+Enter for new line · Everything runs locally</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- File upload modal -->
+<div class="modal-overlay" id="upload-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <h3>Upload a file</h3>
+    <div class="drop-zone" id="drop-zone">
+      <div>Drop a file here or click to browse</div>
+      <div style="margin-top:6px;font-size:11px">PDF, DOCX, TXT, CSV — max 10 MB</div>
+      <input type="file" id="file-input" accept=".pdf,.docx,.txt,.csv,.md">
+    </div>
+    <button class="upload-btn" id="upload-btn">Upload &amp; Insert</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
