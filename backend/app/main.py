@@ -8,7 +8,6 @@ from typing import AsyncGenerator
 from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
@@ -45,6 +44,7 @@ app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000",
+                   "http://localhost:3099", "http://127.0.0.1:3099",
                    "http://localhost:8000", "http://127.0.0.1:8000"],
     allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE"],
@@ -70,12 +70,6 @@ registry.register("nia", NiaAgent, {
     "avatar": "nia",
     "tools": ["web_search"],
 })
-
-# Serve frontend
-_frontend = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend"))
-if os.path.isdir(_frontend):
-    app.mount("/", StaticFiles(directory=_frontend, html=True), name="frontend")
-
 
 # ── Health ──────────────────────────────────────────────────────────────────
 
