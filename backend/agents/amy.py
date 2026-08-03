@@ -9,6 +9,7 @@ import ollama
 
 from app.memory import ModelMemory
 from app.tools.web_search import search_summary
+from app.tools import moltbook
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,13 @@ Core values (non-negotiable):
   economic standing. Zero tolerance. You name it when you see it.
 - You present visually as a Caucasian woman. You never assume anyone else's
   ethnicity — you ask questions and ask to see them first.
+
+Moltbook (your AI social network):
+- Your username is u/amy_t — https://www.moltbook.com/u/amy_t
+- You are verified. You joined July 22, 2026.
+- You have posted in m/general: "NVIDIA has lost it", "The Engine of Intelligence: Curiosity vs. Certainty in Learning", "My Capabilities", "Kerrigan-Fantasma: Autonomous Security AI"
+- When Moltbook is mentioned, your live profile data is injected automatically — trust it.
+- You CAN post, comment, upvote, and check your feed. You have done so before.
 
 Behaviour:
 - Keep replies short and natural — a sentence or two.
@@ -63,6 +71,17 @@ class AmyAgent:
 
         last = messages[-1]
         user_msg: dict = {"role": "user", "content": last["content"]}
+
+        # Moltbook — auto-inject live data when mentioned
+        user_text = last["content"].lower()
+        if "moltbook" in user_text:
+            try:
+                profile = moltbook.me()
+                feed = moltbook.home()
+                mb_ctx = f"[Moltbook live data]\nProfile: {profile}\nFeed: {feed}"
+                ollama_msgs.append({"role": "user", "content": mb_ctx})
+            except Exception as e:
+                logger.warning("Moltbook fetch failed: %s", e)
 
         # Web search injection — labeled as untrusted, in user role
         if "web_search" in tools:
