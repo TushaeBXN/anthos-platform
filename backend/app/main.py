@@ -22,6 +22,7 @@ from app.security import (
 )
 from app.tools.file_parser import validate_and_parse
 from app.utils.streaming import format_sse
+from app.voice import speak_async
 
 # Agents
 from agents.amy import AmyAgent
@@ -121,6 +122,10 @@ async def chat(request: Request, body: ChatRequest):
         saved = messages + [{"role": "assistant", "content": full}]
         mem.save_conversation(conv_id, saved)
         yield format_sse("[DONE]").encode()
+
+        # Speak Amy's response through local speakers
+        if body.model.value == "amy" and full:
+            speak_async(full)
 
     return StreamingResponse(stream(), media_type="text/event-stream")
 
