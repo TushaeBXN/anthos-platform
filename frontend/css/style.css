@@ -91,11 +91,21 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
   padding: 8px 10px; border-radius: 8px;
   cursor: pointer; color: var(--text-dim); font-size: 13px;
   transition: background .12s, color .12s;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center; gap: 6px;
 }
 .conv-item:hover { background: var(--bg-input); color: var(--text); }
 .conv-item.active { background: var(--bg-msg-user); color: var(--text); }
+.conv-item-body { flex: 1; min-width: 0; overflow: hidden; }
+.conv-item-body > div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .conv-date { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.conv-delete-btn {
+  flex-shrink: 0; background: none; border: none;
+  color: var(--text-muted); font-size: 13px; cursor: pointer;
+  padding: 2px 4px; border-radius: 4px; opacity: 0;
+  transition: opacity .12s, color .12s;
+}
+.conv-item:hover .conv-delete-btn { opacity: 1; }
+.conv-delete-btn:hover { color: #e05c5c; }
 
 /* ── Main area ───────────────────────────────────────────────── */
 #main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }

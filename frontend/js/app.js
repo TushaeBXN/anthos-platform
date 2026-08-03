@@ -86,13 +86,38 @@ async function loadConversations() {
     if (!convs.length) { list.innerHTML = ''; return; }
     list.innerHTML = convs.map(c => `
       <div class="conv-item${c.id === state.convId ? ' active' : ''}" data-id="${esc(c.id)}">
-        <div>${esc(c.title || 'Chat')}</div>
-        <div class="conv-date">${formatDate(c.updated_at)}</div>
+        <div class="conv-item-body">
+          <div>${esc(c.title || 'Chat')}</div>
+          <div class="conv-date">${formatDate(c.updated_at)}</div>
+        </div>
+        <button class="conv-delete-btn" data-id="${esc(c.id)}" title="Delete">🗑</button>
       </div>
     `).join('');
     list.querySelectorAll('.conv-item').forEach(el => {
-      el.addEventListener('click', () => openConversation(el.dataset.id));
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('.conv-delete-btn')) return;
+        openConversation(el.dataset.id);
+      });
     });
+    list.querySelectorAll('.conv-delete-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteConversation(btn.dataset.id);
+      });
+    });
+  } catch (_) {}
+}
+
+async function deleteConversation(convId) {
+  if (!state.model) return;
+  try {
+    await fetch(`${API}/api/conversations/${state.model}/${convId}`, { method: 'DELETE' });
+    if (state.convId === convId) {
+      state.convId = null;
+      state.messages = [];
+      renderMessages();
+    }
+    loadConversations();
   } catch (_) {}
 }
 
