@@ -13,6 +13,16 @@ cleanup() {
 }
 trap cleanup INT TERM
 
+# ── Kill any stale servers ───────────────────────────────────────────────────
+for PORT in 8000 3000; do
+  PIDS=$(lsof -ti :$PORT 2>/dev/null)
+  if [ -n "$PIDS" ]; then
+    echo "Killing stale process on port $PORT..."
+    kill $PIDS 2>/dev/null
+  fi
+done
+sleep 1
+
 # ── Ollama ───────────────────────────────────────────────────────────────────
 if pgrep -x ollama >/dev/null 2>&1; then
   echo "[1/3] Ollama already running"
