@@ -149,9 +149,19 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
   white-space: pre-wrap; word-break: break-word;
 }
 .msg-content.streaming::after {
-  content: "▋"; animation: blink .8s step-end infinite; color: var(--gold-light);
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-left: 5px;
+  vertical-align: middle;
+  animation: orb-pulse 1.8s ease-in-out infinite;
 }
-@keyframes blink { 50% { opacity: 0; } }
+@keyframes orb-pulse {
+  0%   { background: #4A9FE8; box-shadow: 0 0 6px 3px rgba(74,159,232,0.85); }
+  50%  { background: var(--gold-light); box-shadow: 0 0 10px 5px rgba(226,185,59,0.85); }
+  100% { background: #4A9FE8; box-shadow: 0 0 6px 3px rgba(74,159,232,0.85); }
+}
 
 /* Welcome screen */
 #welcome {
