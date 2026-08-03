@@ -45,6 +45,12 @@ async function loadModels() {
         <span>${esc(m.name)}</span>
       </button>
     `).join('');
+    // Append Engineer as a fixed 4th entry
+    list.innerHTML += `
+      <button class="model-btn" data-id="engineer" title="Agentic coding — plan, write, run">
+        <div class="model-avatar">⚙️</div>
+        <span>Engineer</span>
+      </button>`;
     list.querySelectorAll('.model-btn').forEach(btn => {
       btn.addEventListener('click', () => selectModel(btn.dataset.id, btn.querySelector('span').textContent));
     });
@@ -58,20 +64,47 @@ async function loadModels() {
 }
 
 function modelEmoji(id) {
-  return { amy: '🤍', anthos: '🌿', nia: '✊' }[id] || '🤖';
+  return { amy: '🤍', anthos: '🌿', nia: '✊', engineer: '⚙️' }[id] || '🤖';
 }
 
 function selectModel(id, name) {
+  if (id === 'engineer') { selectEngineer(); return; }
+
+  // Restore chat UI if coming from Engineer
+  document.getElementById('engineer-frame-wrap')?.remove();
+  document.getElementById('messages').style.display = '';
+  document.getElementById('input-area').style.display = '';
+  document.getElementById('chat-header').querySelector('#model-name').textContent = name;
+
   state.model = id;
   state.convId = null;
   state.messages = [];
 
-  document.getElementById('model-name').textContent = name;
   document.querySelectorAll('.model-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
-
   document.getElementById('msg-input').placeholder = `Message ${name}…`;
   renderMessages();
   loadConversations();
+}
+
+function selectEngineer() {
+  state.model = 'engineer';
+  state.convId = null;
+  state.messages = [];
+
+  document.querySelectorAll('.model-btn').forEach(b => b.classList.toggle('active', b.dataset.id === 'engineer'));
+  document.getElementById('model-name').textContent = 'Anthos Engineer';
+  document.getElementById('conv-list').innerHTML = '';
+
+  // Hide chat UI, show iframe
+  document.getElementById('messages').style.display = 'none';
+  document.getElementById('input-area').style.display = 'none';
+
+  if (!document.getElementById('engineer-frame-wrap')) {
+    const wrap = document.createElement('div');
+    wrap.id = 'engineer-frame-wrap';
+    wrap.innerHTML = `<iframe id="engineer-frame" src="http://localhost:7337" allowfullscreen></iframe>`;
+    document.getElementById('main').appendChild(wrap);
+  }
 }
 
 // ── Conversations ─────────────────────────────────────────────────────────────
