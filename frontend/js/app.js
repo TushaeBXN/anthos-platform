@@ -127,18 +127,7 @@ function renderMessages() {
   if (!state.messages.length) {
     container.innerHTML = `
       <div id="welcome">
-        <div class="wl-logo">
-          <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
-            <defs><linearGradient id="lg3" x1="50" y1="0" x2="50" y2="120" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#5BB8F5"/><stop offset="100%" stop-color="#1A4F8A"/>
-            </linearGradient></defs>
-            <path d="M50 5 C50 5 20 30 20 55 C20 72 34 85 50 85 C66 85 80 72 80 55 C80 30 50 5 50 5Z" stroke="url(#lg3)" stroke-width="5" fill="none"/>
-            <path d="M50 85 L50 115" stroke="url(#lg3)" stroke-width="5" stroke-linecap="round"/>
-            <path d="M50 40 L50 75" stroke="url(#lg3)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M35 52 C35 52 42 48 50 52 C58 56 65 52 65 52" stroke="url(#lg3)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-          </svg>
-        </div>
-        <h1>Anthos Intelligence</h1>
+        <img src="assets/anthos-dark.png" alt="Anthos Intelligence" class="welcome-logo">
         <p>Your private AI platform. All models run locally — nothing leaves your machine.</p>
       </div>`;
     return;
